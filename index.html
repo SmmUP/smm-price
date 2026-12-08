@@ -322,7 +322,7 @@
         </div>
 
         <div class="f-step" id="f2">
-          <div class="f-h"><i>2</i><span data-t="stSvc">Услуга</span><span class="f-note" id="f2-note" data-t="per100note">цена за 100 шт</span></div>
+          <div class="f-h"><i>2</i><span data-t="stSvc">Услуга</span><span class="f-note" id="f2-note" hidden></span></div>
           <button class="picked" id="picked" type="button" hidden></button>
           <div class="svc-list" id="svc-list" role="radiogroup" aria-label="Услуга"></div>
         </div>
@@ -441,7 +441,7 @@ function startApp() {
       s4h: "Получите результат", s4p: "В среднем от 1 часа до 1 суток.",
       faqH: "Вопросы и ответы", bunH: "Готовые пакеты", bunP: "Несколько услуг одним заказом. Цена как по прайсу.",
       foot: "Цены в тенге. Оплата через Kaspi.",
-      pcs: "шт", per1: "за 1 шт", per100: "за 100", change: "Изменить", link: "Ссылка",
+      pcs: "шт", per1: "за 1 шт", per100: "за 100", per1000: "за 1000", change: "Изменить", link: "Ссылка",
       eg: (q) => `Например, ${q}`,
       qFor: (q, u, p) => `${q}${NB}${u} за <b>${p}</b>`,
       qEmpty: (m) => `Напишите количество, от ${m}`,
@@ -494,7 +494,7 @@ function startApp() {
       s4h: "Нәтижені алыңыз", s4p: "Орта есеппен 1 сағаттан 1 тәулікке дейін.",
       faqH: "Сұрақтар мен жауаптар", bunH: "Дайын пакеттер", bunP: "Бір тапсырыспен бірнеше қызмет. Бағасы прайс бойынша.",
       foot: "Бағалар теңгемен. Төлем Kaspi арқылы.",
-      pcs: "дана", per1: "1 дана үшін", per100: "100 дана үшін", change: "Өзгерту", link: "Сілтеме",
+      pcs: "дана", per1: "1 дана үшін", per100: "100 дана үшін", per1000: "1000 дана үшін", change: "Өзгерту", link: "Сілтеме",
       eg: (q) => `Мысалы, ${q}`,
       qFor: (q, u, p) => `${q}${NB}${u}: <b>${p}</b>`,
       qEmpty: (m) => `Санын жазыңыз, кемінде ${m}`,
@@ -560,7 +560,8 @@ function startApp() {
 
   // ---------- цены ----------
   const per = (s) => s.per || 1000;
-  const unitParts = (s) => per(s) === 1 ? [money(s.price), t("per1")] : [fmt1((s.price * 100) / per(s)) + NB + C.currency, t("per100")];
+  // show: 1000 в config.js — показывать цену за 1000 шт (для просмотров), иначе за 100
+  const unitParts = (s) => { if (per(s) === 1) return [money(s.price), t("per1")]; const sh = s.show || 100; return [fmt1((s.price * sh) / per(s)) + NB + C.currency, t(sh === 1000 ? "per1000" : "per100")]; };
   // цена всегда по одной ставке: 1 000 шт или 50 000 шт, считается одинаково
   const priceOf = (s, q) => { const raw = Math.round(((s.price * q) / per(s)) * 100) / 100, r = C.roundTo || 1; return Math.ceil(raw / r) * r; };
   const clamp = (s, q) => Math.max(s.min, q); // максимума нет: можно любое количество
@@ -615,7 +616,6 @@ function startApp() {
     const show = !!cur && !listOpen;
     pk.hidden = !show;
     $("#svc-list").hidden = show;
-    $("#f2-note").hidden = show;
     if (show) { pk.innerHTML = `<span class="pk-name">${esc(titleOf(curSvc(), 0).replace(/ \(.*\)$/, ""))}</span><span class="chg">${t("change")}</span>`; }
   }
   function pickService(si) {

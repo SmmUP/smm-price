@@ -7,6 +7,7 @@
 //   min      — минимальный заказ. Максимума нет: можно купить любое
 //              количество, цена считается по той же ставке (price/per)
 //   packages — быстрые кнопки количества (обычно до 1000)
+//   show     — 1000: в списке показать цену за 1000 шт (по умолчанию за 100)
 //   unit     — склонение: ["подписчик", "подписчика", "подписчиков"]
 //   note     — подпись под названием (необязательно)
 //   link     — подсказка в поле ссылки
@@ -69,9 +70,9 @@ window.PRICE_CONFIG = {
       services: [
         { name: "Подписчики", unit: U.sub, price: 1990, per: 1000, min: 100, packages: SMALL, link: "Ссылка на профиль или @логин" },
         { name: "Лайки", unit: U.like, price: 250, per: 1000, min: 100, packages: [100, 500, 1000, 3000, 5000, 10000], link: "Ссылка на публикацию" },
-        { name: "Просмотры публикации", note: "Фото, для статистики", unit: U.view, price: 36, per: 1000, min: 1000, packages: VIEWS, link: "Ссылка на публикацию" },
-        { name: "Просмотры Reels", note: "Только для видео Reels", unit: U.view, price: 19, per: 1000, min: 1000, packages: VIEWS, link: "Ссылка на видео Reels" },
-        { name: "Просмотры сторис", note: "Для статистики", unit: U.view, price: 300, per: 1000, min: 100, packages: SMALL, link: "Ссылка на профиль или @логин" },
+        { name: "Просмотры публикации", note: "Фото, для статистики", unit: U.view, show: 1000, price: 36, per: 1000, min: 1000, packages: VIEWS, link: "Ссылка на публикацию" },
+        { name: "Просмотры Reels", note: "Только для видео Reels", unit: U.view, show: 1000, price: 19, per: 1000, min: 1000, packages: VIEWS, link: "Ссылка на видео Reels" },
+        { name: "Просмотры сторис", note: "Для статистики", unit: U.view, show: 1000, price: 300, per: 1000, min: 100, packages: SMALL, link: "Ссылка на профиль или @логин" },
         { name: "Сохранения", unit: U.save, price: 500, per: 1000, min: 100, packages: [100, 500, 1000, 5000, 10000, 20000], link: "Ссылка на публикацию" },
         { name: "Репосты", unit: U.share, price: 290, per: 1000, min: 100, packages: SMALL, link: "Ссылка на публикацию" },
         { name: "Живые казахстанские комментарии", note: "Можем написать ваш текст", unit: U.com, price: 150, per: 1, min: 1, packages: [1, 5, 10, 20, 50, 100], link: "Ссылка на публикацию" },
@@ -87,7 +88,7 @@ window.PRICE_CONFIG = {
       id: "tiktok", name: "TikTok", icon: "tiktok", color: "#111114",
       services: [
         { name: "Подписчики", unit: U.sub, price: 3590, per: 1000, min: 100, packages: SMALL, link: "Ссылка на профиль или @логин" },
-        { name: "Просмотры", unit: U.view, price: 99, per: 1000, min: 1000, packages: VIEWS, link: "Ссылка на видео" },
+        { name: "Просмотры", unit: U.view, show: 1000, price: 99, per: 1000, min: 1000, packages: VIEWS, link: "Ссылка на видео" },
         { name: "Сохранения", unit: U.save, price: 590, per: 1000, min: 100, packages: SMALL, link: "Ссылка на видео" },
         { name: "Репосты", unit: U.share, price: 590, per: 1000, min: 100, packages: SMALL, link: "Ссылка на видео" },
         { name: "Живые казахстанские комментарии", note: "Можем написать ваш текст", unit: U.com, price: 150, per: 1, min: 1, packages: [1, 5, 10, 20, 50, 100], link: "Ссылка на видео" },
@@ -103,7 +104,7 @@ window.PRICE_CONFIG = {
       services: [
         { name: "Подписчики в канал", unit: U.sub, price: 2990, per: 1000, min: 100, packages: [100, 300, 500, 1000, 1500, 2000], link: "Ссылка на канал" },
         { name: "Подписчики в группу", unit: U.sub, price: 2990, per: 1000, min: 100, packages: [100, 300, 500, 1000, 1500, 2000], link: "Ссылка на группу" },
-        { name: "Просмотры постов", unit: U.view, price: 199, per: 1000, min: 1000, packages: VIEWS, link: "Ссылка на пост" },
+        { name: "Просмотры постов", unit: U.view, show: 1000, price: 199, per: 1000, min: 1000, packages: VIEWS, link: "Ссылка на пост" },
         { name: "Реакции", note: "Положительные, негативные или рандомные", unit: U.react, price: 350, per: 1000, min: 1000, packages: [1000, 2000, 3000, 5000, 7000, 10000], link: "Ссылка на пост",
           options: ["Положительные 👍", "Негативные 👎", "Рандомные 🎲"] },
       ],
