@@ -9,8 +9,8 @@
 <meta property="og:site_name" content="SMM UP">
 <meta property="og:title" content="SMM UP: продвижение в социальных сетях">
 <meta property="og:description" content="Подписчики, лайки и просмотры для Instagram, TikTok и Telegram. Без пароля, выполнение от 1 часа.">
-<meta property="og:url" content="https://eqwwwkpro.github.io/smm-price/">
-<meta property="og:image" content="https://eqwwwkpro.github.io/smm-price/og.png">
+<meta property="og:url" content="https://smmup.github.io/smm-price/">
+<meta property="og:image" content="https://smmup.github.io/smm-price/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -76,13 +76,18 @@
   @media (min-width: 900px) { .top { position: sticky; top: 0; box-shadow: 0 1px 0 rgba(10, 20, 48, .06); } }
   .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 56px; }
   @media (min-width: 900px) { .top .wrap { height: 64px; } }
-  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--navy); font-size: 19px; font-weight: 700; text-decoration: none; }
+  .brand { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--navy); font-size: 19px; font-weight: 700; text-decoration: none; }
   .mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--navy); color: #fff; }
   .mark svg { width: 17px; height: 17px; }
   .nav, .top .btn { display: none; }
+  /* переключатель языка */
+  .lang { display: flex; flex: none; gap: 2px; padding: 3px; border-radius: 999px; background: #E3E3E8; }
+  .lang button { min-width: 48px; min-height: 36px; padding: 0 10px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 600; transition: background-color .2s, box-shadow .2s, color .2s; }
+  .lang button[aria-pressed="true"] { background: var(--white); box-shadow: 0 1px 3px rgba(10, 20, 48, .14); color: var(--navy); }
+  @media (min-width: 900px) and (max-width: 1099px) { .nav { visibility: hidden; } .nav a { display: none; } }
   @media (min-width: 900px) {
     .nav { display: flex; gap: 4px; margin-left: auto; }
-    .nav a { padding: 10px 12px; border-radius: 10px; color: var(--ink); font-size: 15px; text-decoration: none; opacity: .78; transition: opacity .15s; }
+    .nav a { white-space: nowrap; padding: 10px 12px; border-radius: 10px; color: var(--ink); font-size: 15px; text-decoration: none; opacity: .78; transition: opacity .15s; }
     .nav a:hover { opacity: 1; }
     .top .btn { display: inline-flex; min-height: 40px; padding: 0 18px; font-size: 15px; }
     .top .btn .ico { width: 18px; height: 18px; }
@@ -174,6 +179,13 @@
   .f-link::placeholder { color: #8E8E93; }
   .f-link:focus { background: var(--white); box-shadow: inset 0 0 0 2px var(--navy); }
   .f-sub { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+  /* подсказка под ссылкой: мягкая, заказ не блокирует */
+  .l-hint { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 15px; line-height: 1.35; }
+  .l-hint svg { width: 18px; height: 18px; margin-top: 1px; }
+  .l-hint.warn { background: #FFF4DC; color: #7A4B00; }
+  .l-hint.info { background: var(--tint); color: var(--navy); }
+  .l-hint.ok { padding: 0; background: none; color: #1A7F37; font-weight: 600; }
+  .f-link.warn { box-shadow: inset 0 0 0 2px #E3A008; }
 
   /* итог */
   .f-sum { padding-top: 22px; }
@@ -283,62 +295,64 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="SMM UP, в начало"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></span><span id="brand">SMM UP</span></a>
-    <nav class="nav" aria-label="Разделы"><a href="#order">Цены и заказ</a><a href="#how">Как заказать</a><a href="#faq">Вопросы</a><a href="#bundles">Пакеты</a></nav>
-    <a class="btn btn-cta" id="top-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Написать в WhatsApp</a>
+    <nav class="nav" aria-label="Разделы"><a href="#order" data-t="navOrder">Цены и заказ</a><a href="#how" data-t="navHow">Как заказать</a><a href="#faq" data-t="navFaq">Вопросы</a><a href="#bundles" data-t="navBun">Пакеты</a></nav>
+    <div class="lang" id="lang" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru" lang="ru" aria-pressed="true">RU</button><button type="button" data-l="kk" lang="kk" aria-pressed="false">ҚАЗ</button></div>
+    <a class="btn btn-cta" id="top-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span><span data-t="writeWa">Написать в WhatsApp</span></a>
   </div>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1 class="rv" id="h1"><span>Продвижение</span> <span>в социальных сетях</span></h1>
-      <p class="lead rv" style="--d:.08s">Подписчики, лайки и просмотры для Instagram, TikTok и Telegram. Без пароля, выполнение от 1 часа.</p>
-      <a class="btn btn-cta rv" href="#order" style="--d:.14s">Сделать заказ</a>
+      <h1 class="rv" id="h1"><span data-t="h1a">Продвижение</span> <span data-t="h1b">в социальных сетях</span></h1>
+      <p class="lead rv" style="--d:.08s" data-t="lead">Подписчики, лайки и просмотры для Instagram, TikTok и Telegram. Без пароля, выполнение от 1 часа.</p>
+      <a class="btn btn-cta rv" href="#order" style="--d:.14s" data-t="makeOrder">Сделать заказ</a>
       <div class="stats rv" id="stats" style="--d:.22s"></div>
     </div>
   </section>
 
   <section class="sec alt" id="order">
     <div class="wrap">
-      <div class="sec-h rv"><h2>Цены и заказ</h2><p>Выберите услугу, количество и вставьте ссылку. Цена посчитается сама.</p></div>
+      <div class="sec-h rv"><h2 data-t="orderH">Цены и заказ</h2><p data-t="orderP">Выберите услугу, количество и вставьте ссылку. Цена посчитается сама.</p></div>
 
       <div class="form" id="form">
         <div class="f-step" id="f1">
-          <div class="f-h"><i>1</i>Соцсеть</div>
+          <div class="f-h"><i>1</i><span data-t="stNet">Соцсеть</span></div>
           <div class="seg" id="seg" role="group" aria-label="Соцсеть"></div>
         </div>
 
         <div class="f-step" id="f2">
-          <div class="f-h"><i>2</i>Услуга<span class="f-note" id="f2-note">цена за 100 шт</span></div>
+          <div class="f-h"><i>2</i><span data-t="stSvc">Услуга</span><span class="f-note" id="f2-note" data-t="per100note">цена за 100 шт</span></div>
           <button class="picked" id="picked" type="button" hidden></button>
           <div class="svc-list" id="svc-list" role="radiogroup" aria-label="Услуга"></div>
         </div>
 
         <div class="f-step" id="f3" hidden>
-          <div class="f-h"><i>3</i>Количество</div>
-          <div id="opts-box" hidden><p class="opts-l">Какие реакции</p><div class="opts" id="opts" role="radiogroup" aria-label="Тип"></div></div>
+          <div class="f-h"><i>3</i><span data-t="stQty">Количество</span></div>
+          <div id="opts-box" hidden><p class="opts-l" data-t="whichReact">Какие реакции</p><div class="opts" id="opts" role="radiogroup" aria-label="Тип"></div></div>
           <div class="qty-box">
-            <button type="button" id="q-m" aria-label="Меньше">−</button>
-            <input class="qty-in" id="q-in" type="text" inputmode="numeric" autocomplete="off" aria-label="Количество" aria-describedby="q-hint">
-            <button type="button" id="q-p" aria-label="Больше">+</button>
+            <button type="button" id="q-m" aria-label="Меньше" data-ta="less">−</button>
+            <input class="qty-in" id="q-in" type="text" inputmode="numeric" autocomplete="off" aria-label="Количество" data-ta="stQty" aria-describedby="q-hint">
+            <button type="button" id="q-p" aria-label="Больше" data-ta="more">+</button>
           </div>
           <div class="q-hint" id="q-hint" aria-live="polite"></div>
           <div class="chips" id="chips" role="group" aria-label="Готовое количество"></div>
         </div>
 
         <div class="f-step" id="f4" hidden>
-          <div class="f-h"><i>4</i>Ссылка</div>
-          <input class="f-link" id="f-link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ссылка">
-          <p class="f-sub">Можно прислать позже в чате.</p>
+          <div class="f-h"><i>4</i><span data-t="stLink">Ссылка</span></div>
+          <input class="f-link" id="f-link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ссылка" data-ta="stLink" aria-describedby="l-hint">
+          <p class="l-hint" id="l-hint" aria-live="polite" hidden></p>
+          <p class="f-sub" data-t="later">Можно прислать позже в чате.</p>
         </div>
 
         <div class="f-sum" id="f-sum" hidden>
           <ul class="f-items" id="f-items"></ul>
-          <div class="total"><span>Итого</span><b id="f-total"></b></div>
+          <div class="total"><span data-t="total">Итого</span><b id="f-total"></b></div>
           <p class="f-gift" id="f-gift"></p>
-          <a class="btn btn-cta" id="f-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span>Заказать в WhatsApp</a>
-          <button class="f-more" id="f-more" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить ещё услугу</button>
-          <p class="f-note2">Пароль не нужен. Профиль должен быть открытым.</p>
+          <a class="btn btn-cta" id="f-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span><span data-t="orderWa">Заказать в WhatsApp</span></a>
+          <button class="f-more" id="f-more" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="addMore">Добавить ещё услугу</span></button>
+          <p class="f-note2" data-t="noPass">Пароль не нужен. Профиль должен быть открытым.</p>
         </div>
       </div>
     </div>
@@ -346,26 +360,26 @@
 
   <section class="sec" id="how">
     <div class="wrap">
-      <div class="sec-h rv"><h2>Как проходит заказ</h2><p>Без регистрации и паролей. Всё общение в WhatsApp.</p></div>
+      <div class="sec-h rv"><h2 data-t="howH">Как проходит заказ</h2><p data-t="howP">Без регистрации и паролей. Всё общение в WhatsApp.</p></div>
       <ol class="steps rv">
-        <li><h3>Выберите услугу</h3><p>Соцсеть, услуга и количество. Цена видна сразу.</p></li>
-        <li><h3>Вставьте ссылку</h3><p>На профиль или публикацию. Можно прислать позже в чате.</p></li>
-        <li><h3>Отправьте в WhatsApp</h3><p>Сообщение с заказом соберётся само, в нём будет сумма и ссылка на оплату Kaspi Pay.</p></li>
-        <li><h3>Получите результат</h3><p>В среднем от 1 часа до 1 суток.</p></li>
+        <li><h3 data-t="s1h">Выберите услугу</h3><p data-t="s1p">Соцсеть, услуга и количество. Цена видна сразу.</p></li>
+        <li><h3 data-t="s2h">Вставьте ссылку</h3><p data-t="s2p">На профиль или публикацию. Можно прислать позже в чате.</p></li>
+        <li><h3 data-t="s3h">Отправьте в WhatsApp</h3><p data-t="s3p">Сообщение с заказом соберётся само, в нём будет сумма и ссылка на оплату Kaspi Pay.</p></li>
+        <li><h3 data-t="s4h">Получите результат</h3><p data-t="s4p">В среднем от 1 часа до 1 суток.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="sec alt" id="faq">
     <div class="wrap">
-      <div class="sec-h rv"><h2>Вопросы и ответы</h2></div>
+      <div class="sec-h rv"><h2 data-t="faqH">Вопросы и ответы</h2></div>
       <div class="faq rv" id="faq-list"></div>
     </div>
   </section>
 
   <section class="sec" id="bundles">
     <div class="wrap">
-      <div class="sec-h rv"><h2>Готовые пакеты</h2><p>Несколько услуг одним заказом. Цена как по прайсу.</p></div>
+      <div class="sec-h rv"><h2 data-t="bunH">Готовые пакеты</h2><p data-t="bunP">Несколько услуг одним заказом. Цена как по прайсу.</p></div>
       <div class="seg seg2" id="seg2" role="group" aria-label="Соцсеть для пакетов"></div>
       <div class="pk-row" id="pk-row"></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
@@ -373,7 +387,7 @@
   </section>
 </main>
 
-<footer><div class="wrap"><span id="f-copy">© SMM UP</span><span>Цены в тенге. Оплата через Kaspi.</span></div></footer>
+<footer><div class="wrap"><span id="f-copy">© SMM UP</span><span data-t="foot">Цены в тенге. Оплата через Kaspi.</span></div></footer>
 
 <div class="bar empty" id="bar">
   <div class="bar-in">
@@ -405,13 +419,123 @@ function startApp() {
   const fmt1 = (n) => n.toLocaleString("ru-RU", { maximumFractionDigits: 1 });
   const money = (n) => fmt(n) + NB + C.currency;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // ---------- язык: RU / ҚАЗ ----------
+  let lang = pickLang();
+  const UI = {
+    ru: {
+      title: "продвижение в социальных сетях",
+      desc: "Подписчики, лайки и просмотры для Instagram, TikTok и Telegram. Без пароля, выполнение от 1 часа. Заказ в WhatsApp.",
+      navOrder: "Цены и заказ", navHow: "Как заказать", navFaq: "Вопросы", navBun: "Пакеты",
+      writeWa: "Написать в WhatsApp", h1a: "Продвижение", h1b: "в социальных сетях",
+      lead: "Подписчики, лайки и просмотры для Instagram, TikTok и Telegram. Без пароля, выполнение от 1 часа.",
+      makeOrder: "Сделать заказ",
+      orderH: "Цены и заказ", orderP: "Выберите услугу, количество и вставьте ссылку. Цена посчитается сама.",
+      stNet: "Соцсеть", stSvc: "Услуга", stQty: "Количество", stLink: "Ссылка", per100note: "цена за 100 шт",
+      whichReact: "Какие реакции", less: "Меньше", more: "Больше", later: "Можно прислать позже в чате.",
+      total: "Итого", orderWa: "Заказать в WhatsApp", addMore: "Добавить ещё услугу",
+      noPass: "Пароль не нужен. Профиль должен быть открытым.",
+      howH: "Как проходит заказ", howP: "Без регистрации и паролей. Всё общение в WhatsApp.",
+      s1h: "Выберите услугу", s1p: "Соцсеть, услуга и количество. Цена видна сразу.",
+      s2h: "Вставьте ссылку", s2p: "На профиль или публикацию. Можно прислать позже в чате.",
+      s3h: "Отправьте в WhatsApp", s3p: "Сообщение с заказом соберётся само, в нём будет сумма и ссылка на оплату Kaspi Pay.",
+      s4h: "Получите результат", s4p: "В среднем от 1 часа до 1 суток.",
+      faqH: "Вопросы и ответы", bunH: "Готовые пакеты", bunP: "Несколько услуг одним заказом. Цена как по прайсу.",
+      foot: "Цены в тенге. Оплата через Kaspi.",
+      pcs: "шт", per1: "за 1 шт", per100: "за 100", change: "Изменить", link: "Ссылка",
+      eg: (q) => `Например, ${q}`,
+      qFor: (q, u, p) => `${q}${NB}${u} за <b>${p}</b>`,
+      qEmpty: (m) => `Напишите количество, от ${m}`,
+      qMin: (m, u) => `Минимум ${m}${NB}${u}`,
+      minToast: (m, u) => `Минимальный заказ: ${m}${NB}${u}`,
+      filling: ", заполняется сейчас", remove: (n) => `Убрать ${n}`,
+      giftOn: (g) => `Подарок к заказу: ${g}`, giftFrom: (s, g) => `От ${s} дарим ${g}`,
+      count: (n, gift) => `${n}${NB}${plural(n, ["услуга", "услуги", "услуг"])}${gift ? " и подарок" : ""}`,
+      order: "Заказать", popular: "Популярный",
+      added: (n) => `${n} в заказе. Выберите следующую услугу`,
+      faqGiftQ: "Есть ли подарки?", faqGiftA: (s, g) => `Да. При заказе от ${s} дарим ${g}.`,
+      loadErr: "Не удалось загрузить прайс. Обновите страницу.",
+      // сообщение в WhatsApp
+      generic: "Здравствуйте! Хочу заказать продвижение в соцсетях.",
+      hi: "Здравствуйте! 👋", want: (b) => `Хочу оформить заказ в *${b}*:`,
+      mQty: "Количество", mSum: "Сумма", mLink: "Ссылка", mLater: "пришлю в чате",
+      mGift: (g) => `🎁 Подарок: ${g} (ссылку пришлю в чате)`, mGiftB: (g) => `🎁 Подарок: ${g}`,
+      mTotal: (s) => `*Итого к оплате: ${s}*`, mKaspi: "💳 *Оплата через Kaspi Pay:*",
+      mBundle: (b, p) => `Хочу заказать пакет *«${b}»* для *${p}*:`, mLinksLater: "Ссылки пришлю в чате.",
+      // проверка ссылки
+      post: { instagram: "публикацию", tiktok: "видео", telegram: "пост" },
+      prof: { instagram: "профиль", tiktok: "профиль", telegram: "канал или группу" },
+      lBad: (p) => `Не похоже на ссылку. Скопируйте её в ${p}: «Поделиться» → «Копировать ссылку».`,
+      lNeedPost: (post, prof) => `Для этой услуги нужна ссылка на ${post}, а не на ${prof}.`,
+      lNeedProf: (prof, post) => `Для этой услуги нужна ссылка на ${prof}, а не на ${post}.`,
+      lOther: (o, c) => `Это ссылка на ${o}, а выбран ${c}. Проверьте ссылку или выберите ${o} выше.`,
+      lOtherX: (o, c) => `Это ссылка на ${o}, а нужна ссылка на ${c}.`,
+      lNotPlat: (c) => `Это не ссылка на ${c}. Проверьте её.`,
+      lPrivate: "Это ссылка на закрытый канал. Нужен открытый канал с @именем, или напишите нам в чате.",
+      lOpen: "Проверьте, что профиль открыт: на закрытый выполнить заказ не получится.",
+      lOpenChan: "Канал или группа должны быть открытыми.",
+      lOk: "Ссылка подходит",
+    },
+    kk: {
+      title: "әлеуметтік желілерде жылжыту",
+      desc: "Instagram, TikTok және Telegram үшін жазылушылар, лайктар және қаралымдар. Құпиясөзсіз, 1 сағаттан бастап орындалады. Тапсырыс WhatsApp арқылы.",
+      navOrder: "Бағалар", navHow: "Тапсырыс тәртібі", navFaq: "Сұрақтар", navBun: "Пакеттер",
+      writeWa: "WhatsApp-қа жазу", h1a: "Әлеуметтік желілерде", h1b: "жылжыту",
+      lead: "Instagram, TikTok және Telegram үшін жазылушылар, лайктар және қаралымдар. Құпиясөзсіз, 1 сағаттан бастап орындалады.",
+      makeOrder: "Тапсырыс беру",
+      orderH: "Бағалар және тапсырыс", orderP: "Қызметті, санын таңдап, сілтемені қойыңыз. Бағасы өзі есептеледі.",
+      stNet: "Әлеуметтік желі", stSvc: "Қызмет", stQty: "Саны", stLink: "Сілтеме", per100note: "100 дана бағасы",
+      whichReact: "Қандай реакциялар", less: "Азайту", more: "Көбейту", later: "Кейін чатта жіберуге болады.",
+      total: "Барлығы", orderWa: "WhatsApp арқылы тапсырыс", addMore: "Тағы қызмет қосу",
+      noPass: "Құпиясөз керек емес. Профиль ашық болуы керек.",
+      howH: "Тапсырыс қалай өтеді", howP: "Тіркелусіз және құпиясөзсіз. Барлық байланыс WhatsApp-та.",
+      s1h: "Қызметті таңдаңыз", s1p: "Әлеуметтік желі, қызмет және саны. Бағасы бірден көрінеді.",
+      s2h: "Сілтемені қойыңыз", s2p: "Профильге немесе жарияланымға. Кейін чатта жіберуге болады.",
+      s3h: "WhatsApp-қа жіберіңіз", s3p: "Тапсырыс хабарламасы өзі жиналады: онда сома және Kaspi Pay төлем сілтемесі болады.",
+      s4h: "Нәтижені алыңыз", s4p: "Орта есеппен 1 сағаттан 1 тәулікке дейін.",
+      faqH: "Сұрақтар мен жауаптар", bunH: "Дайын пакеттер", bunP: "Бір тапсырыспен бірнеше қызмет. Бағасы прайс бойынша.",
+      foot: "Бағалар теңгемен. Төлем Kaspi арқылы.",
+      pcs: "дана", per1: "1 дана үшін", per100: "100 дана үшін", change: "Өзгерту", link: "Сілтеме",
+      eg: (q) => `Мысалы, ${q}`,
+      qFor: (q, u, p) => `${q}${NB}${u}: <b>${p}</b>`,
+      qEmpty: (m) => `Санын жазыңыз, кемінде ${m}`,
+      qMin: (m, u) => `Ең аз тапсырыс: ${m}${NB}${u}`,
+      minToast: (m, u) => `Ең аз тапсырыс: ${m}${NB}${u}`,
+      filling: ", қазір толтырылуда", remove: (n) => `${n}: алып тастау`,
+      giftOn: (g) => `Тапсырысқа сыйлық: ${g}`, giftFrom: (s, g) => `${s} бастап тапсырысқа сыйлық: ${g}`,
+      count: (n, gift) => `${n}${NB}қызмет${gift ? " және сыйлық" : ""}`,
+      order: "Тапсырыс беру", popular: "Танымал",
+      added: (n) => `${n} тапсырысқа қосылды. Келесі қызметті таңдаңыз`,
+      faqGiftQ: "Сыйлықтар бар ма?", faqGiftA: (s, g) => `Иә. ${s} бастап тапсырыс бергенде сыйлаймыз: ${g}.`,
+      loadErr: "Прайс жүктелмеді. Бетті жаңартыңыз.",
+      generic: "Сәлеметсіз бе! Әлеуметтік желілерде жылжытуға тапсырыс бергім келеді.",
+      hi: "Сәлеметсіз бе! 👋", want: (b) => `*${b}*-та тапсырыс бергім келеді:`,
+      mQty: "Саны", mSum: "Сомасы", mLink: "Сілтеме", mLater: "чатта жіберемін",
+      mGift: (g) => `🎁 Сыйлық: ${g} (сілтемесін чатта жіберемін)`, mGiftB: (g) => `🎁 Сыйлық: ${g}`,
+      mTotal: (s) => `*Төлеуге барлығы: ${s}*`, mKaspi: "💳 *Kaspi Pay арқылы төлем:*",
+      mBundle: (b, p) => `*${p}* үшін *«${b}»* пакетіне тапсырыс бергім келеді:`, mLinksLater: "Сілтемелерді чатта жіберемін.",
+      post: { instagram: "жарияланым", tiktok: "бейне", telegram: "пост" },
+      prof: { instagram: "профиль", tiktok: "профиль", telegram: "арна немесе топ" },
+      lBad: (p) => `Сілтемеге ұқсамайды. Оны ${p} қосымшасынан көшіріңіз: «Бөлісу» → «Сілтемені көшіру».`,
+      lNeedPost: (post, prof) => `Бұл қызметке ${prof} емес, ${post} сілтемесі керек.`,
+      lNeedProf: (prof, post) => `Бұл қызметке ${post} емес, ${prof} сілтемесі керек.`,
+      lOther: (o, c) => `Бұл ${o} сілтемесі, ал ${c} таңдалған. Сілтемені тексеріңіз немесе жоғарыдан ${o} таңдаңыз.`,
+      lOtherX: (o, c) => `Бұл ${o} сілтемесі, ал ${c} сілтемесі керек.`,
+      lNotPlat: (c) => `Бұл ${c} сілтемесі емес. Тексеріп көріңіз.`,
+      lPrivate: "Бұл жабық арнаның сілтемесі. @атауы бар ашық арна керек немесе бізге чатта жазыңыз.",
+      lOpen: "Профиль ашық екенін тексеріңіз: жабық профильге тапсырыс орындалмайды.",
+      lOpenChan: "Арна немесе топ ашық болуы керек.",
+      lOk: "Сілтеме дұрыс",
+    },
+  };
+  const t = (k, ...a) => { const v = k in UI[lang] ? UI[lang][k] : UI.ru[k]; return typeof v === "function" ? v(...a) : v; };
+  const tr = (s) => (lang !== "ru" && s && C[lang] && C[lang][s]) || s; // перевод текстов из config.js
   const plural = (n, f) => {
-    if (!f) return "шт";
+    if (!f) return t("pcs");
+    if (lang === "kk") return tr(f[0]); // в казахском после числа слово не меняется
     const a = n % 10, b = n % 100;
     return a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2];
   };
-  const wa = (t) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
-  const GENERIC = "Здравствуйте! Хочу заказать продвижение в соцсетях.";
+  const wa = (x) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(x)}`;
   const SVG = {
     chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -436,15 +560,16 @@ function startApp() {
 
   // ---------- цены ----------
   const per = (s) => s.per || 1000;
-  const unitParts = (s) => per(s) === 1 ? [money(s.price), "за 1 шт"] : [fmt1((s.price * 100) / per(s)) + NB + C.currency, "за 100"];
+  const unitParts = (s) => per(s) === 1 ? [money(s.price), t("per1")] : [fmt1((s.price * 100) / per(s)) + NB + C.currency, t("per100")];
+  // цена всегда по одной ставке: 1 000 шт или 50 000 шт, считается одинаково
   const priceOf = (s, q) => { const raw = Math.round(((s.price * q) / per(s)) * 100) / 100, r = C.roundTo || 1; return Math.ceil(raw / r) * r; };
   const clamp = (s, q) => Math.max(s.min, q); // максимума нет: можно любое количество
   const packsOf = (s) => (s.packages || []).filter((q) => q >= s.min);
   const defQty = (s) => { const ps = packsOf(s); return ps.includes(1000) ? 1000 : ps.length ? ps[Math.min(2, ps.length - 1)] : s.min; };
   const niceStep = (q) => q < 10 ? 1 : q < 100 ? 5 : q < 1000 ? 50 : q < 10000 ? 500 : 1000;
   const S = (p, s) => PL[p].services[s];
-  const optName = (s, o) => { const v = (s.options || [])[o]; return v ? v.replace(/[^\p{L}\p{N}\s-]/gu, "").trim() : ""; };
-  const titleOf = (s, o) => optName(s, o) ? `${s.name} (${optName(s, o).toLowerCase()})` : s.name;
+  const optName = (s, o) => { const v = (s.options || [])[o]; return v ? tr(v).replace(/[^\p{L}\p{N}\s-]/gu, "").trim() : ""; };
+  const titleOf = (s, o) => optName(s, o) ? `${tr(s.name)} (${optName(s, o).toLowerCase()})` : tr(s.name);
   const svcIdx = (p, name) => PL[p].services.findIndex((s) => s.name === name);
   const bItems = (p, k) => PL[p].bundles[k].items.map(([name, q, o = 0]) => ({ s: svcIdx(p, name), q, o })).filter((x) => x.s >= 0);
   const bPrice = (p, k) => bItems(p, k).reduce((a, x) => a + priceOf(S(p, x.s), x.q), 0);
@@ -478,7 +603,7 @@ function startApp() {
   // ---------- шаг 2: услуга ----------
   function svcHTML(s, si) {
     const [pr, u] = unitParts(s);
-    return `<span class="s-txt"><span class="s-name">${esc(s.name)}</span>${s.note ? `<span class="s-sub">${esc(s.note)}</span>` : ""}</span>
+    return `<span class="s-txt"><span class="s-name">${esc(tr(s.name))}</span>${s.note ? `<span class="s-sub">${esc(tr(s.note))}</span>` : ""}</span>
       <span class="s-price"><b>${pr}</b><small>${u}</small></span>`;
   }
   function renderList() {
@@ -491,7 +616,7 @@ function startApp() {
     pk.hidden = !show;
     $("#svc-list").hidden = show;
     $("#f2-note").hidden = show;
-    if (show) { pk.innerHTML = `<span class="pk-name">${esc(titleOf(curSvc(), 0).replace(/ \(.*\)$/, ""))}</span><span class="chg">Изменить</span>`; }
+    if (show) { pk.innerHTML = `<span class="pk-name">${esc(titleOf(curSvc(), 0).replace(/ \(.*\)$/, ""))}</span><span class="chg">${t("change")}</span>`; }
   }
   function pickService(si) {
     const keep = cur ? cur.link : "";
@@ -508,20 +633,84 @@ function startApp() {
     if (!cur) return;
     const s = curSvc(), ok = curOk();
     $("#opts-box").hidden = !s.options;
-    if (s.options) $("#opts").innerHTML = s.options.map((o, i) => `<button type="button" class="opt" role="radio" data-o="${i}" aria-pressed="${i === cur.o}">${esc(o)}</button>`).join("");
+    if (s.options) $("#opts").innerHTML = s.options.map((o, i) => `<button type="button" class="opt" role="radio" data-o="${i}" aria-pressed="${i === cur.o}">${esc(tr(o))}</button>`).join("");
     const inp = $("#q-in");
-    inp.placeholder = `Например, ${fmt(defQty(s))}`;
+    inp.placeholder = t("eg", fmt(defQty(s)));
     if (document.activeElement !== inp) inp.value = cur.q ? fmt(cur.q) : "";
     const h = $("#q-hint");
     h.classList.toggle("bad", !ok);
-    if (ok) h.innerHTML = `${fmt(cur.q)}${NB}${plural(cur.q, s.unit)} за <b>${money(priceOf(s, cur.q))}</b>`;
-    else h.textContent = !cur.q ? `Напишите количество, от ${fmt(s.min)}` : cur.q < s.min ? `Минимум ${fmt(s.min)}${NB}${plural(s.min, s.unit)}` : `Максимум ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`;
+    if (ok) h.innerHTML = t("qFor", fmt(cur.q), plural(cur.q, s.unit), money(priceOf(s, cur.q)));
+    else h.textContent = !cur.q ? t("qEmpty", fmt(s.min)) : t("qMin", fmt(s.min), plural(s.min, s.unit));
     $("#q-m").disabled = cur.q <= s.min;
     $("#q-p").disabled = false;
     $("#chips").innerHTML = packsOf(s).map((q) => `<button type="button" class="chip" data-q="${q}" aria-pressed="${q === cur.q}">${fmt(q)}</button>`).join("");
     const ln = $("#f-link");
-    ln.placeholder = s.link || "Ссылка";
+    ln.placeholder = tr(s.link) || t("link");
     if (document.activeElement !== ln) ln.value = cur.link || "";
+    renderLinkHint();
+  }
+
+  // ---------- проверка ссылки: мягкая подсказка, заказ не блокирует ----------
+  const OTHER = [[/(^|\.)(youtube\.com|youtu\.be)$/, "YouTube"], [/(^|\.)vk\.(com|ru)$/, "VK"], [/(^|\.)(facebook\.com|fb\.com|fb\.me)$/, "Facebook"],
+    [/(^|\.)threads\.(net|com)$/, "Threads"], [/(^|\.)(wa\.me|whatsapp\.com)$/, "WhatsApp"], [/(^|\.)(x\.com|twitter\.com)$/, "X"]];
+  function parseLink(raw) {
+    const v = raw.trim();
+    if (!v) return null;
+    if (/^@?[\w.]{2,32}$/.test(v) && !/\.(com|me|am|ru|kz|net|be)$/i.test(v)) return { login: true };
+    if (/\s/.test(v)) return { bad: true };
+    let u;
+    try { u = new URL(/^https?:\/\//i.test(v) ? v : "https://" + v); } catch (e) { return { bad: true }; }
+    const full = u.hostname.toLowerCase(), host = full.replace(/^(www|m|mobile)\./, "");
+    if (!host.includes(".")) return { bad: true };
+    const seg = u.pathname.split("/").filter(Boolean);
+    if (/(^|\.)instagram\.com$|^instagr\.am$/.test(host)) {
+      const k = (seg[0] || "").toLowerCase();
+      return { plat: "instagram", kind: ["p", "reel", "reels", "tv"].includes(k) ? "post" : !k || k === "share" ? "?" : "profile" };
+    }
+    if (/(^|\.)tiktok\.com$/.test(host)) {
+      if (seg.includes("video") || seg.includes("photo")) return { plat: "tiktok", kind: "post" };
+      return { plat: "tiktok", kind: (seg[0] || "").startsWith("@") && seg.length === 1 ? "profile" : "?" };
+    }
+    if (/^(t\.me|telegram\.me|telegram\.dog)$/.test(host)) {
+      const s = seg[0] === "s" ? seg.slice(1) : seg;
+      if (!s.length) return { plat: "telegram", kind: "?" };
+      if (s[0].startsWith("+") || s[0] === "joinchat" || s[0] === "c") return { plat: "telegram", kind: "private" };
+      if (s.length >= 2 && /^\d+$/.test(s[1])) return { plat: "telegram", kind: "post" };
+      return { plat: "telegram", kind: s.length === 1 ? "profile" : "?" };
+    }
+    const o = OTHER.find(([re]) => re.test(host));
+    return { plat: "other", name: o ? o[1] : "" };
+  }
+  // что нужно услуге: ссылка на профиль/канал или на публикацию (по подсказке в config.js)
+  const needOf = (s) => /профил|канал|групп|логин/i.test(s.link || "") ? "profile" : "post";
+  function linkHint(s, raw) {
+    const r = parseLink(raw);
+    if (!r) return null;
+    const P = PL[pi], need = needOf(s), post = t("post")[P.id] || "", prof = t("prof")[P.id] || "";
+    const open = () => ["info", t(P.id === "telegram" ? "lOpenChan" : "lOpen")];
+    if (r.bad) return ["warn", t("lBad", P.name)];
+    if (r.login) return need === "post" ? ["warn", t("lNeedPost", post, prof)] : open();
+    if (r.plat !== P.id) {
+      const ours = PL.find((x) => x.id === r.plat);
+      return ["warn", ours ? t("lOther", ours.name, P.name) : r.name ? t("lOtherX", r.name, P.name) : t("lNotPlat", P.name)];
+    }
+    if (r.kind === "private") return ["warn", t("lPrivate")];
+    if (r.kind === "?") return null;
+    if (need === "post" && r.kind === "profile") return ["warn", t("lNeedPost", post, prof)];
+    if (need === "profile" && r.kind === "post") return ["warn", t("lNeedProf", prof, post)];
+    return need === "profile" ? open() : ["ok", t("lOk")];
+  }
+  const HINT_ICO = {
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  };
+  function renderLinkHint() {
+    const el = $("#l-hint"), ln = $("#f-link");
+    const h = cur ? linkHint(curSvc(), cur.link || "") : null;
+    el.hidden = !h;
+    ln.classList.toggle("warn", !!h && h[0] === "warn");
+    if (h) { el.className = "l-hint " + h[0]; el.innerHTML = HINT_ICO[h[0]] + `<span>${esc(glue(h[1]))}</span>`; }
   }
 
   // ---------- итог ----------
@@ -534,15 +723,16 @@ function startApp() {
     $("#f-items").innerHTML = items.length ? list.map((l, i) => {
       const s = S(l.p, l.s), p = PL[l.p], added = i < items.length;
       return `<li><span class="ico" style="--m:${ICON(p.icon)};--c:${p.color}" title="${esc(p.name)}"></span>
-        <span class="nm">${esc(titleOf(s, l.o))}<small>${fmt(l.q)}${NB}${plural(l.q, s.unit)}${added ? "" : ", заполняется сейчас"}</small></span>
-        <b>${money(priceOf(s, l.q))}</b>${added ? `<button type="button" class="x" data-rm="${i}" aria-label="Убрать ${esc(s.name)}">${SVG.x}</button>` : ""}</li>`;
+        <span class="nm">${esc(titleOf(s, l.o))}<small>${fmt(l.q)}${NB}${plural(l.q, s.unit)}${added ? "" : t("filling")}</small></span>
+        <b>${money(priceOf(s, l.q))}</b>${added ? `<button type="button" class="x" data-rm="${i}" aria-label="${esc(t("remove", tr(s.name)))}">${SVG.x}</button>` : ""}</li>`;
     }).join("") : "";
     $("#f-total").textContent = money(total());
     const g = $("#f-gift");
     g.hidden = !C.gift;
     if (C.gift) {
       g.classList.toggle("on", giftOn());
-      g.innerHTML = SVG.gift + `<span>${glue(giftOn() ? `Подарок к заказу: ${esc(C.gift.text)}` : `От ${money(C.gift.from)} дарим ${esc(C.gift.text)}`)}</span>`;
+      const gt = esc(tr(C.gift.text));
+      g.innerHTML = SVG.gift + `<span>${glue(giftOn() ? t("giftOn", gt) : t("giftFrom", money(C.gift.from), gt))}</span>`;
     }
     const a = $("#f-wa"), ok = canSend();
     a.setAttribute("aria-disabled", String(!ok));
@@ -552,25 +742,26 @@ function startApp() {
   }
   function orderLabel() {
     const n = allLines().length;
-    return n ? `${n}${NB}${plural(n, ["услуга", "услуги", "услуг"])}${giftOn() ? " и подарок" : ""}` : "";
+    return n ? t("count", n, giftOn()) : "";
   }
-  // Оформление для WhatsApp: *жирный*, разделители, ссылка на оплату Kaspi Pay внизу
+  // Оформление для WhatsApp: *жирный*, разделители, ссылка на оплату Kaspi Pay внизу.
+  // Сообщение пишется на языке, который выбрал клиент.
   const LINE = "━━━━━━━━━━━━━━";
   function payBlock(sum) {
-    const out = [LINE, `*Итого к оплате: ${money(sum)}*`];
-    if (C.kaspi) out.push("", "💳 *Оплата через Kaspi Pay:*", C.kaspi);
+    const out = [LINE, t("mTotal", money(sum))];
+    if (C.kaspi) out.push("", t("mKaspi"), C.kaspi);
     return out;
   }
   function orderText() {
-    const out = ["Здравствуйте! 👋", "Хочу оформить заказ в *" + C.brand + "*:", ""];
+    const out = [t("hi"), t("want", C.brand), ""];
     allLines().forEach((l, i) => {
       const s = S(l.p, l.s);
       out.push(`*${i + 1}. ${PL[l.p].name}: ${titleOf(s, l.o)}*`,
-        `▫️ Количество: ${fmt(l.q)}`,
-        `▫️ Сумма: ${money(priceOf(s, l.q))}`,
-        `▫️ Ссылка: ${(l.link || "").trim() || "пришлю в чате"}`, "");
+        `▫️ ${t("mQty")}: ${fmt(l.q)}`,
+        `▫️ ${t("mSum")}: ${money(priceOf(s, l.q))}`,
+        `▫️ ${t("mLink")}: ${(l.link || "").trim() || t("mLater")}`, "");
     });
-    if (giftOn()) out.push(`🎁 Подарок: ${C.gift.text} (ссылку пришлю в чате)`, "");
+    if (giftOn()) out.push(t("mGift", tr(C.gift.text)), "");
     return out.concat(payBlock(total())).join("\n");
   }
 
@@ -582,28 +773,28 @@ function startApp() {
     bar.classList.toggle("hide", sumVisible);
     $("#bar-total").textContent = money(total());
     $("#bar-what").textContent = orderLabel();
-    b.querySelector(".t").textContent = ok ? "Заказать" : "Написать в WhatsApp";
-    b.href = wa(ok ? orderText() : GENERIC);
+    b.querySelector(".t").textContent = ok ? t("order") : t("writeWa");
+    b.href = wa(ok ? orderText() : t("generic"));
   }
   function update() { renderPicked(); renderQty(); renderSum(); renderBar(); }
 
   // ---------- пакеты: заказ одной кнопкой ----------
   function bundleText(p, k) {
     const b = PL[p].bundles[k], price = bPrice(p, k);
-    const out = ["Здравствуйте! 👋", `Хочу заказать пакет *«${b.name}»* для *${PL[p].name}*:`, ""];
+    const out = [t("hi"), t("mBundle", tr(b.name), PL[p].name), ""];
     bItems(p, k).forEach((x) => out.push(`▫️ ${titleOf(S(p, x.s), x.o)}: ${fmt(x.q)}`));
-    out.push("", "Ссылки пришлю в чате.");
-    if (C.gift && price >= C.gift.from) out.push(`🎁 Подарок: ${C.gift.text}`);
+    out.push("", t("mLinksLater"));
+    if (C.gift && price >= C.gift.from) out.push(t("mGiftB", tr(C.gift.text)));
     out.push("");
     return out.concat(payBlock(price)).join("\n");
   }
   function renderBundles() {
     const bs = PL[pi].bundles || [];
     $("#pk-row").innerHTML = bs.map((b, k) => `<article class="pk${b.popular ? " popular" : ""}">
-        <div class="pk-top"><h3>${esc(b.name)}</h3>${b.popular ? '<span class="badge">Популярный</span>' : ""}</div>
+        <div class="pk-top"><h3>${esc(tr(b.name))}</h3>${b.popular ? `<span class="badge">${t("popular")}</span>` : ""}</div>
         <div class="pk-price">${money(bPrice(pi, k))}</div>
         <ul>${bItems(pi, k).map((x) => `<li><span>${esc(titleOf(S(pi, x.s), x.o))}</span><b>${fmt(x.q)}</b></li>`).join("")}</ul>
-        <a class="btn btn-cta" href="${wa(bundleText(pi, k))}" target="_blank" rel="noopener"><span class="ico" style="--m:${ICON("whatsapp")}"></span>Заказать в WhatsApp</a>
+        <a class="btn btn-cta" href="${wa(bundleText(pi, k))}" target="_blank" rel="noopener"><span class="ico" style="--m:${ICON("whatsapp")}"></span>${t("orderWa")}</a>
       </article>`).join("");
     $("#dots").innerHTML = bs.map(() => "<i></i>").join("");
     typo($("#pk-row"));
@@ -649,20 +840,20 @@ function startApp() {
     const s = curSvc();
     if (!cur.q) cur.q = defQty(s);
     const q = clamp(s, cur.q);
-    if (q !== cur.q) toast(q === s.min ? `Минимальный заказ: ${fmt(s.min)}${NB}${plural(s.min, s.unit)}` : `Максимальный заказ: ${fmt(s.max)}${NB}${plural(s.max, s.unit)}`);
+    if (q !== cur.q) toast(t("minToast", fmt(s.min), plural(s.min, s.unit)));
     cur.q = q;
     e.target.value = fmt(q);
     update();
   });
   $("#q-in").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
-  $("#f-link").addEventListener("input", (e) => { if (cur) { cur.link = e.target.value; renderSum(); renderBar(); } });
+  $("#f-link").addEventListener("input", (e) => { if (cur) { cur.link = e.target.value; renderLinkHint(); renderSum(); renderBar(); } });
   $("#f-more").addEventListener("click", () => {
     if (!curOk()) return;
     items.push({ p: pi, ...cur });
-    const name = curSvc().name;
+    const name = tr(curSvc().name);
     cur = null; listOpen = true;
     renderList(); update();
-    toast(`${name} в заказе. Выберите следующую услугу`);
+    toast(t("added", name));
     $("#f2").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   });
   $("#f-items").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) { items.splice(+b.dataset.rm, 1); update(); } });
@@ -685,16 +876,35 @@ function startApp() {
     h.style.fontSize = Math.max(26, Math.min(max, Math.floor((max * (h.clientWidth - 2)) / w))) + "px";
   }
 
+  // ---------- тексты, которые зависят от языка ----------
+  function renderTexts() {
+    document.documentElement.lang = lang;
+    $$("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+    $$("[data-ta]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.ta)));
+    $$("#lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+    document.title = `${C.brand}: ${t("title")}`;
+    const md = $('meta[name="description"]'); if (md) md.content = t("desc");
+    $("#top-wa").href = wa(t("generic"));
+    $("#stats").innerHTML = (C.stats || []).map((x) => `<div class="stat"><b>${esc(tr(x.value))}</b><span>${esc(tr(x.label))}</span></div>`).join("");
+    const faq = (C.faq || []).map((x) => ({ q: tr(x.q), a: tr(x.a) }));
+    if (C.gift) faq.splice(Math.min(4, faq.length), 0, { q: t("faqGiftQ"), a: t("faqGiftA", money(C.gift.from), tr(C.gift.text)) });
+    $("#faq-list").innerHTML = faq.map((x) => `<details><summary><span>${esc(x.q)}</span>${SVG.chev}</summary><p class="a">${esc(x.a)}</p></details>`).join("");
+  }
+  function setLang(l) {
+    if (l === lang || !UI[l]) return;
+    lang = l;
+    try { localStorage.setItem("lang", l); } catch (e) {}
+    const u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u);
+    renderTexts(); renderSeg(); renderList(); renderBundles(); update();
+    typo(document.body); fitH1();
+  }
+  $("#lang").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
+
   // ---------- старт ----------
   $$("[data-icon]").forEach((el) => el.style.setProperty("--m", ICON(el.dataset.icon)));
   $("#brand").textContent = C.brand;
-  document.title = `${C.brand}: продвижение в социальных сетях`;
-  $("#top-wa").href = wa(GENERIC);
   $("#f-copy").textContent = `© ${new Date().getFullYear()} ${C.brand}`;
-  $("#stats").innerHTML = (C.stats || []).map((x) => `<div class="stat"><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("");
-  const faq = [...(C.faq || [])];
-  if (C.gift) faq.splice(Math.min(4, faq.length), 0, { q: "Есть ли подарки?", a: `Да. При заказе от ${money(C.gift.from)} дарим ${C.gift.text}.` });
-  $("#faq-list").innerHTML = faq.map((x) => `<details><summary><span>${esc(x.q)}</span>${SVG.chev}</summary><p class="a">${esc(x.a)}</p></details>`).join("");
+  renderTexts();
 
   const h = PL.findIndex((p) => "#" + p.id === location.hash);
   setPlatform(h >= 0 ? h : 0, true);
@@ -704,12 +914,20 @@ function startApp() {
   addEventListener("resize", fitH1);
 }
 
+// Язык: ?lang=kk в ссылке → выбранный раньше → язык телефона → русский
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "kk" || q === "ru") return q;
+  try { const s = localStorage.getItem("lang"); if (s === "kk" || s === "ru") return s; } catch (e) {}
+  return (navigator.languages || [navigator.language || ""]).some((l) => /^kk/i.test(l)) ? "kk" : "ru";
+}
+
 // config.js грузится всегда свежим, чтобы новые цены были видны сразу после правки
 (function () {
   const el = document.createElement("script");
   el.src = "config.js?t=" + Date.now();
   el.onload = startApp;
-  el.onerror = () => { document.querySelector(".lead").textContent = "Не удалось загрузить прайс. Обновите страницу."; };
+  el.onerror = () => { document.querySelector(".lead").textContent = pickLang() === "kk" ? "Прайс жүктелмеді. Бетті жаңартыңыз." : "Не удалось загрузить прайс. Обновите страницу."; };
   document.head.appendChild(el);
 })();
 </script>
