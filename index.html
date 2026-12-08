@@ -102,9 +102,10 @@
   @media (min-width: 900px) { .lead { max-width: 40ch; margin-bottom: 36px; font-size: 24px; } }
   .hero .btn { min-width: 240px; }
   .bas { margin: 0 auto 28px; }
-  .bas-row { display: flex; gap: 12px; margin: 0 calc(var(--gut) * -1); padding: 4px var(--gut) 14px;
+  .bas-row { display: flex; align-items: flex-start; gap: 12px; margin: 0 calc(var(--gut) * -1); padding: 4px var(--gut) 14px;
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .bas-row::-webkit-scrollbar { display: none; }
+  @media (max-width: 899px) { .bas-row { overflow-y: hidden; transition: height .35s var(--ease); } }
   .bas-s { flex: 0 0 88%; max-width: 380px; margin: 0; padding: 14px; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); scroll-snap-align: center; text-align: left; }
   .bas-s figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; margin: 0 2px 10px; }
   .bas-s figcaption b { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
@@ -119,7 +120,7 @@
   .bas .dots { margin-top: 4px; }
   @media (min-width: 900px) {
     .bas { max-width: 1040px; margin-bottom: 36px; }
-    .bas-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 4px 0 0; overflow: visible; }
+    .bas-row { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 20px; margin: 0; padding: 4px 0 0; overflow: visible; }
     .bas-s { max-width: none; padding: 16px; }
   }
   .zoom { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(10, 20, 48, .88); cursor: zoom-out; }
@@ -336,11 +337,11 @@
             <button type="button"><i data-t="baB">До</i><img src="img/s-subs-b.webp" width="560" height="397" decoding="async" alt="Подписчики: до"></button>
             <button type="button"><i data-t="baA">После</i><img src="img/s-subs-a.webp" width="560" height="397" decoding="async" alt="Подписчики: после"></button>
           </div></figure>
-          <figure class="bas-s"><figcaption><b data-t="ba3h">Просмотры Reels</b><span data-t="ba3r">0 → 30–70 тыс.</span></figcaption><div class="bas-p">
+          <figure class="bas-s"><figcaption><b data-t="ba3h">Просмотры Reels</b><span data-t="ba3r">0 → 30–70 тыс.</span></figcaption><div class="bas-p one">
             <button type="button"><i data-t="baB">До</i><img src="img/s-views-b.webp" width="560" height="1025" loading="lazy" decoding="async" alt="Просмотры Reels: до"></button>
             <button type="button"><i data-t="baA">После</i><img src="img/s-views-a.webp" width="560" height="1025" loading="lazy" decoding="async" alt="Просмотры Reels: после"></button>
           </div></figure>
-          <figure class="bas-s"><figcaption><b data-t="ba2h">Лайки</b><span data-t="ba2r">0 → 8 778</span></figcaption><div class="bas-p">
+          <figure class="bas-s"><figcaption><b data-t="ba2h">Лайки</b><span data-t="ba2r">0 → 8 778</span></figcaption><div class="bas-p one">
             <button type="button"><i data-t="baB">До</i><img src="img/s-likes-b.webp" width="560" height="872" loading="lazy" decoding="async" alt="Лайки: до"></button>
             <button type="button"><i data-t="baA">После</i><img src="img/s-likes-a.webp" width="560" height="872" loading="lazy" decoding="async" alt="Лайки: после"></button>
           </div></figure>
@@ -445,11 +446,14 @@
 (function () {
   (() => {
     const row = document.getElementById("bas-row"), dots = [...document.querySelectorAll("#bas-dots i")];
-    row.addEventListener("scroll", () => requestAnimationFrame(() => {
-      const mid = row.scrollLeft + row.clientWidth / 2; let best = 0, d = Infinity;
-      [...row.children].forEach((c, k) => { const dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = k; } });
+    const sync = () => {
+      const cards = [...row.children], mid = row.scrollLeft + row.clientWidth / 2; let best = 0, d = Infinity;
+      cards.forEach((c, k) => { const dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = k; } });
       dots.forEach((i, k) => i.classList.toggle("on", k === best));
-    }), { passive: true });
+      row.style.height = innerWidth < 900 ? cards[best].offsetHeight + 18 + "px" : "";
+    };
+    row.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    addEventListener("resize", sync); addEventListener("load", sync); row.querySelectorAll("img").forEach((i) => i.addEventListener("load", sync)); sync();
     const z = document.getElementById("zoom"), zi = z.querySelector("img");
     row.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const im = b.querySelector("img"); zi.src = im.src; zi.alt = im.alt; z.hidden = false; });
     z.addEventListener("click", () => { z.hidden = true; });
