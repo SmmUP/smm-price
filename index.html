@@ -219,6 +219,21 @@
     background: var(--tint); color: var(--navy); font-size: 17px; font-weight: 700; }
   .steps h3 { margin: 0 0 6px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
   .steps p { margin: 0; color: var(--muted); font-size: 16px; }
+  .ba { display: grid; gap: 16px; max-width: 1000px; margin: 0 auto; }
+  .ba-card { padding: 18px; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
+  @media (min-width: 900px) { .ba { gap: 24px; } .ba-card { padding: 28px; } }
+  .ba-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 14px; }
+  .ba-h h3 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+  .ba-h b { color: var(--navy); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  @media (min-width: 900px) { .ba-h h3 { font-size: 22px; } .ba-h b { font-size: 20px; } }
+  .ba-seg { grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
+  .ba-pair { display: grid; gap: 14px; }
+  .ba-pair figure { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--hair); border-radius: 16px; background: var(--white); }
+  .ba-pair img { display: block; width: 100%; height: auto; }
+  .ba-pair figcaption { position: absolute; top: 10px; right: 10px; padding: 5px 12px; border-radius: 999px; background: rgba(110, 110, 115, .9); color: #fff; font-size: 13px; font-weight: 700; }
+  .ba-pair .a figcaption { background: var(--navy); }
+  @media (max-width: 699px) { .ba-pair[data-s="a"] .b, .ba-pair[data-s="b"] .a { display: none; } }
+  @media (min-width: 700px) { .ba-seg { display: none; } .ba-pair { grid-template-columns: 1fr 1fr; } }
 
   /* ---------- вопросы ---------- */
   .faq { max-width: 780px; margin: 0 auto; overflow: hidden; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); }
@@ -370,14 +385,46 @@
     </div>
   </section>
 
-  <section class="sec alt" id="faq">
+  <section class="sec alt" id="results">
+    <div class="wrap">
+      <div class="sec-h rv"><h2 data-t="baH">До и после</h2><p data-t="baP">Пример работы: профиль салона красоты до и после продвижения.</p></div>
+      <div class="ba">
+        <article class="ba-card rv">
+          <div class="ba-h"><h3 data-t="ba1h">Подписчики</h3><b data-t="ba1r">0 → 15 тыс.</b></div>
+          <div class="seg ba-seg" role="group" data-ta="baH"><button type="button" aria-pressed="false" data-v="b" data-t="baB">До</button><button type="button" aria-pressed="true" data-v="a" data-t="baA">После</button></div>
+          <div class="ba-pair" data-s="a">
+            <figure class="b"><img src="img/ba-followers-before.webp" width="720" height="429" loading="lazy" decoding="async" alt="Подписчики профиля: до"><figcaption data-t="baB">До</figcaption></figure>
+            <figure class="a"><img src="img/ba-followers-after.webp" width="720" height="429" loading="lazy" decoding="async" alt="Подписчики профиля: после"><figcaption data-t="baA">После</figcaption></figure>
+          </div>
+        </article>
+        <article class="ba-card rv">
+          <div class="ba-h"><h3 data-t="ba2h">Активность на публикации</h3><b data-t="ba2r">0 → 8 778 лайков</b></div>
+          <div class="seg ba-seg" role="group" data-ta="baH"><button type="button" aria-pressed="false" data-v="b" data-t="baB">До</button><button type="button" aria-pressed="true" data-v="a" data-t="baA">После</button></div>
+          <div class="ba-pair" data-s="a">
+            <figure class="b"><img src="img/ba-likes-before.webp" width="720" height="729" loading="lazy" decoding="async" alt="Лайки, комментарии, репосты публикации: до"><figcaption data-t="baB">До</figcaption></figure>
+            <figure class="a"><img src="img/ba-likes-after.webp" width="720" height="729" loading="lazy" decoding="async" alt="Лайки, комментарии, репосты публикации: после"><figcaption data-t="baA">После</figcaption></figure>
+          </div>
+        </article>
+        <article class="ba-card rv">
+          <div class="ba-h"><h3 data-t="ba3h">Просмотры Reels</h3><b data-t="ba3r">0 → 30–70 тыс. на каждом</b></div>
+          <div class="seg ba-seg" role="group" data-ta="baH"><button type="button" aria-pressed="false" data-v="b" data-t="baB">До</button><button type="button" aria-pressed="true" data-v="a" data-t="baA">После</button></div>
+          <div class="ba-pair" data-s="a">
+            <figure class="b"><img src="img/ba-views-before.webp" width="720" height="939" loading="lazy" decoding="async" alt="Просмотры Reels: до"><figcaption data-t="baB">До</figcaption></figure>
+            <figure class="a"><img src="img/ba-views-after.webp" width="720" height="939" loading="lazy" decoding="async" alt="Просмотры Reels: после"><figcaption data-t="baA">После</figcaption></figure>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec-h rv"><h2 data-t="faqH">Вопросы и ответы</h2></div>
       <div class="faq rv" id="faq-list"></div>
     </div>
   </section>
 
-  <section class="sec" id="bundles">
+  <section class="sec alt" id="bundles">
     <div class="wrap">
       <div class="sec-h rv"><h2 data-t="bunH">Готовые пакеты</h2><p data-t="bunP">Несколько услуг одним заказом. Цена как по прайсу.</p></div>
       <div class="seg seg2" id="seg2" role="group" aria-label="Соцсеть для пакетов"></div>
@@ -400,6 +447,11 @@
 <script>
 // Плавное появление блоков при прокрутке (работает даже если прайс не загрузился)
 (function () {
+  document.querySelectorAll(".ba-seg").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    g.nextElementSibling.dataset.s = b.dataset.v;
+  }));
   const els = [...document.querySelectorAll(".rv")];
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
   const io = new IntersectionObserver((list) => list.forEach((x) => {
@@ -439,6 +491,8 @@ function startApp() {
       s2h: "Вставьте ссылку", s2p: "На профиль или публикацию. Можно прислать позже в чате.",
       s3h: "Отправьте в WhatsApp", s3p: "Сообщение с заказом соберётся само, в нём будет сумма и ссылка на оплату Kaspi Pay.",
       s4h: "Получите результат", s4p: "В среднем от 1 часа до 1 суток.",
+      baH: "До и после", baP: "Пример работы: профиль салона красоты до и после продвижения.", baB: "До", baA: "После",
+      ba1h: "Подписчики", ba1r: "0 → 15 тыс.", ba2h: "Активность на публикации", ba2r: "0 → 8 778 лайков", ba3h: "Просмотры Reels", ba3r: "0 → 30–70 тыс. на каждом",
       faqH: "Вопросы и ответы", bunH: "Готовые пакеты", bunP: "Несколько услуг одним заказом. Цена как по прайсу.",
       foot: "Цены в тенге. Оплата через Kaspi.",
       pcs: "шт", per1: "за 1 шт", per100: "за 100", per1000: "за 1000", change: "Изменить", link: "Ссылка",
@@ -492,6 +546,8 @@ function startApp() {
       s2h: "Сілтемені қойыңыз", s2p: "Профильге немесе жарияланымға. Кейін чатта жіберуге болады.",
       s3h: "WhatsApp-қа жіберіңіз", s3p: "Тапсырыс хабарламасы өзі жиналады: онда сома және Kaspi Pay төлем сілтемесі болады.",
       s4h: "Нәтижені алыңыз", s4p: "Орта есеппен 1 сағаттан 1 тәулікке дейін.",
+      baH: "Дейін және кейін", baP: "Жұмыс мысалы: сұлулық салонының профилі ілгерілетуге дейін және кейін.", baB: "Дейін", baA: "Кейін",
+      ba1h: "Жазылушылар", ba1r: "0 → 15 мың", ba2h: "Жарияланымдағы белсенділік", ba2r: "0 → 8 778 лайк", ba3h: "Reels қаралымдары", ba3r: "0 → әрқайсысында 30–70 мың",
       faqH: "Сұрақтар мен жауаптар", bunH: "Дайын пакеттер", bunP: "Бір тапсырыспен бірнеше қызмет. Бағасы прайс бойынша.",
       foot: "Бағалар теңгемен. Төлем Kaspi арқылы.",
       pcs: "дана", per1: "1 дана үшін", per100: "100 дана үшін", per1000: "1000 дана үшін", change: "Өзгерту", link: "Сілтеме",
