@@ -101,18 +101,29 @@
   .lead { max-width: 34ch; margin: 0 auto 28px; color: var(--muted); font-size: 19px; line-height: 1.42; }
   @media (min-width: 900px) { .lead { max-width: 40ch; margin-bottom: 36px; font-size: 24px; } }
   .hero .btn { min-width: 240px; }
-  .bam { display: grid; grid-template-columns: 1fr 18px 1fr; gap: 6px 8px; align-items: center; max-width: 560px; margin: 0 auto 28px; padding: 14px; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); text-align: left; }
-  .bam > b { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .02em; text-align: center; text-transform: uppercase; }
-  .bam > b:last-of-type { color: var(--navy); }
-  .bam > span { grid-column: 1 / -1; margin-top: 6px; color: var(--ink); font-size: 15px; font-weight: 600; }
-  .bam img { display: block; width: 100%; height: auto; border: 1px solid var(--hair); border-radius: 10px; }
-  .bam > i { color: var(--navy); font-size: 16px; font-style: normal; font-weight: 700; text-align: center; }
-  @media (min-width: 600px) {
-    .bam { grid-template-columns: 128px 1fr 22px 1fr; gap: 10px 12px; padding: 18px 22px; }
-    .bam > span { grid-column: auto; margin: 0; }
-    .bam > b:first-of-type { grid-column: 2; }
+  .bas { margin: 0 auto 28px; }
+  .bas-row { display: flex; gap: 12px; margin: 0 calc(var(--gut) * -1); padding: 4px var(--gut) 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .bas-row::-webkit-scrollbar { display: none; }
+  .bas-s { flex: 0 0 88%; max-width: 380px; margin: 0; padding: 14px; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); scroll-snap-align: center; text-align: left; }
+  .bas-s figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; margin: 0 2px 10px; }
+  .bas-s figcaption b { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .bas-s figcaption span { color: var(--navy); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bas-p { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bas-p button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .bas-p img { display: block; width: 100%; height: auto; border: 1px solid var(--hair); border-radius: 12px; }
+  .bas-p i { display: block; width: max-content; margin: 0 auto 6px; padding: 3px 12px; border-radius: 999px; background: #E3E3E8; color: var(--muted); font-size: 12px; font-style: normal; font-weight: 700; }
+  .bas-p button + button i { background: var(--navy); color: #fff; }
+  .bas-z { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .bas .dots { margin-top: 4px; }
+  @media (min-width: 900px) {
+    .bas { max-width: 1040px; margin-bottom: 36px; }
+    .bas-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 4px 0 0; overflow: visible; }
+    .bas-s { max-width: none; padding: 16px; }
   }
-  @media (min-width: 900px) { .bam { margin-bottom: 36px; } }
+  .zoom { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(10, 20, 48, .88); cursor: zoom-out; }
+  .zoom[hidden] { display: none; }
+  .zoom img { max-width: 100%; max-height: 100%; border-radius: 14px; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 680px; margin: 44px auto 0; }
   .stat b { display: block; color: var(--navy); font-size: clamp(22px, 6.2vw, 26px); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.3; }
@@ -318,11 +329,23 @@
     <div class="wrap">
       <h1 class="rv" id="h1"><span data-t="h1a">Продвижение</span> <span data-t="h1b">в социальных сетях</span></h1>
       <p class="lead rv" style="--d:.08s" data-t="lead">Подписчики, лайки и просмотры для Instagram, TikTok и Telegram. Без пароля, выполнение от 1 часа.</p>
-      <div class="bam rv" style="--d:.11s">
-        <b data-t="baB">До</b><i></i><b data-t="baA">После</b>
-        <span data-t="ba1h">Подписчики</span><img src="img/m-subs-b.webp" width="300" height="144" alt="Подписчики: до"><i aria-hidden="true">→</i><img src="img/m-subs-a.webp" width="300" height="144" alt="Подписчики: после">
-        <span data-t="ba2h">Лайки</span><img src="img/m-likes-b.webp" width="300" height="144" alt="Лайки: до"><i aria-hidden="true">→</i><img src="img/m-likes-a.webp" width="300" height="144" alt="Лайки: после">
-        <span data-t="ba3h">Просмотры Reels</span><img src="img/m-views-b.webp" width="300" height="144" alt="Просмотры Reels: до"><i aria-hidden="true">→</i><img src="img/m-views-a.webp" width="300" height="144" alt="Просмотры Reels: после">
+      <div class="bas rv" style="--d:.11s">
+        <div class="bas-row" id="bas-row">
+          <figure class="bas-s"><figcaption><b data-t="ba1h">Подписчики</b><span data-t="ba1r">0 → 15 тыс.</span></figcaption><div class="bas-p">
+            <button type="button"><i data-t="baB">До</i><img src="img/s-subs-b.webp" width="560" height="1213" decoding="async" alt="Подписчики: до"></button>
+            <button type="button"><i data-t="baA">После</i><img src="img/s-subs-a.webp" width="560" height="1213" decoding="async" alt="Подписчики: после"></button>
+          </div></figure>
+          <figure class="bas-s"><figcaption><b data-t="ba3h">Просмотры Reels</b><span data-t="ba3r">0 → 30–70 тыс.</span></figcaption><div class="bas-p">
+            <button type="button"><i data-t="baB">До</i><img src="img/s-views-b.webp" width="560" height="1211" loading="lazy" decoding="async" alt="Просмотры Reels: до"></button>
+            <button type="button"><i data-t="baA">После</i><img src="img/s-views-a.webp" width="560" height="1211" loading="lazy" decoding="async" alt="Просмотры Reels: после"></button>
+          </div></figure>
+          <figure class="bas-s"><figcaption><b data-t="ba2h">Лайки</b><span data-t="ba2r">0 → 8 778</span></figcaption><div class="bas-p">
+            <button type="button"><i data-t="baB">До</i><img src="img/s-likes-b.webp" width="560" height="872" loading="lazy" decoding="async" alt="Лайки: до"></button>
+            <button type="button"><i data-t="baA">После</i><img src="img/s-likes-a.webp" width="560" height="872" loading="lazy" decoding="async" alt="Лайки: после"></button>
+          </div></figure>
+        </div>
+        <div class="dots" id="bas-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <p class="bas-z" data-t="baZ">Нажмите на фото, чтобы увеличить</p>
       </div>
       <a class="btn btn-cta rv" href="#order" style="--d:.14s" data-t="makeOrder">Сделать заказ</a>
       <div class="stats rv" id="stats" style="--d:.22s"></div>
@@ -413,11 +436,24 @@
     <a class="btn btn-cta" id="bar-wa" target="_blank" rel="noopener"><span class="ico" data-icon="whatsapp"></span><span class="t">Написать в WhatsApp</span></a>
   </div>
 </div>
+<div class="zoom" id="zoom" hidden><img alt=""></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // Плавное появление блоков при прокрутке (работает даже если прайс не загрузился)
 (function () {
+  (() => {
+    const row = document.getElementById("bas-row"), dots = [...document.querySelectorAll("#bas-dots i")];
+    row.addEventListener("scroll", () => requestAnimationFrame(() => {
+      const mid = row.scrollLeft + row.clientWidth / 2; let best = 0, d = Infinity;
+      [...row.children].forEach((c, k) => { const dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = k; } });
+      dots.forEach((i, k) => i.classList.toggle("on", k === best));
+    }), { passive: true });
+    const z = document.getElementById("zoom"), zi = z.querySelector("img");
+    row.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const im = b.querySelector("img"); zi.src = im.src; zi.alt = im.alt; z.hidden = false; });
+    z.addEventListener("click", () => { z.hidden = true; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") z.hidden = true; });
+  })();
   const els = [...document.querySelectorAll(".rv")];
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
   const io = new IntersectionObserver((list) => list.forEach((x) => {
@@ -457,7 +493,7 @@ function startApp() {
       s2h: "Вставьте ссылку", s2p: "На профиль или публикацию. Можно прислать позже в чате.",
       s3h: "Отправьте в WhatsApp", s3p: "Сообщение с заказом соберётся само, в нём будет сумма и ссылка на оплату Kaspi Pay.",
       s4h: "Получите результат", s4p: "В среднем от 1 часа до 1 суток.",
-      baB: "До", baA: "После", ba1h: "Подписчики", ba2h: "Лайки", ba3h: "Просмотры Reels",
+      baB: "До", baA: "После", ba1h: "Подписчики", ba2h: "Лайки", ba3h: "Просмотры Reels", ba1r: "0 → 15 тыс.", ba2r: "0 → 8 778", ba3r: "0 → 30–70 тыс.", baZ: "Нажмите на фото, чтобы увеличить",
       faqH: "Вопросы и ответы", bunH: "Готовые пакеты", bunP: "Несколько услуг одним заказом. Цена как по прайсу.",
       foot: "Цены в тенге. Оплата через Kaspi.",
       pcs: "шт", per1: "за 1 шт", per100: "за 100", per1000: "за 1000", change: "Изменить", link: "Ссылка",
@@ -511,7 +547,7 @@ function startApp() {
       s2h: "Сілтемені қойыңыз", s2p: "Профильге немесе жарияланымға. Кейін чатта жіберуге болады.",
       s3h: "WhatsApp-қа жіберіңіз", s3p: "Тапсырыс хабарламасы өзі жиналады: онда сома және Kaspi Pay төлем сілтемесі болады.",
       s4h: "Нәтижені алыңыз", s4p: "Орта есеппен 1 сағаттан 1 тәулікке дейін.",
-      baB: "Дейін", baA: "Кейін", ba1h: "Жазылушылар", ba2h: "Лайктар", ba3h: "Reels қаралымдары",
+      baB: "Дейін", baA: "Кейін", ba1h: "Жазылушылар", ba2h: "Лайктар", ba3h: "Reels қаралымдары", ba1r: "0 → 15 мың", ba2r: "0 → 8 778", ba3r: "0 → 30–70 мың", baZ: "Үлкейту үшін фотоны басыңыз",
       faqH: "Сұрақтар мен жауаптар", bunH: "Дайын пакеттер", bunP: "Бір тапсырыспен бірнеше қызмет. Бағасы прайс бойынша.",
       foot: "Бағалар теңгемен. Төлем Kaspi арқылы.",
       pcs: "дана", per1: "1 дана үшін", per100: "100 дана үшін", per1000: "1000 дана үшін", change: "Өзгерту", link: "Сілтеме",
