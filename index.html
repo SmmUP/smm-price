@@ -105,7 +105,6 @@
   .bas-row { display: flex; align-items: flex-start; gap: 12px; margin: 0 calc(var(--gut) * -1); padding: 4px var(--gut) 14px;
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .bas-row::-webkit-scrollbar { display: none; }
-  @media (max-width: 899px) { .bas-row { overflow-y: hidden; transition: height .35s var(--ease); } }
   .bas-s { flex: 0 0 88%; max-width: 380px; margin: 0; padding: 14px; border-radius: var(--r-card); background: var(--white); box-shadow: var(--shadow); scroll-snap-align: center; text-align: left; }
   .bas-s figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; margin: 0 2px 10px; }
   .bas-s figcaption b { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
@@ -334,16 +333,16 @@
       <div class="bas rv" style="--d:.11s">
         <div class="bas-row" id="bas-row">
           <figure class="bas-s"><figcaption><b data-t="ba1h">Подписчики</b><span data-t="ba1r">0 → 15 тыс.</span></figcaption><div class="bas-p one">
-            <button type="button"><i data-t="baB">До</i><img src="img/s3-subs-b.webp" width="560" height="397" decoding="async" alt="Подписчики: до"></button>
-            <button type="button"><i data-t="baA">После</i><img src="img/s3-subs-a.webp" width="560" height="397" decoding="async" alt="Подписчики: после"></button>
+            <button type="button"><i data-t="baB">До</i><img src="img/s4-subs-b.webp" width="560" height="397" decoding="async" alt="Подписчики: до"></button>
+            <button type="button"><i data-t="baA">После</i><img src="img/s4-subs-a.webp" width="560" height="397" decoding="async" alt="Подписчики: после"></button>
           </div></figure>
-          <figure class="bas-s"><figcaption><b data-t="ba3h">Просмотры Reels</b><span data-t="ba3r">0 → 30–70 тыс.</span></figcaption><div class="bas-p">
-            <button type="button"><i data-t="baB">До</i><img src="img/s3-views-b.webp" width="560" height="1025" loading="lazy" decoding="async" alt="Просмотры Reels: до"></button>
-            <button type="button"><i data-t="baA">После</i><img src="img/s3-views-a.webp" width="560" height="1025" loading="lazy" decoding="async" alt="Просмотры Reels: после"></button>
+          <figure class="bas-s"><figcaption><b data-t="ba3h">Просмотры Reels</b><span data-t="ba3r">0 → 67 тыс.</span></figcaption><div class="bas-p one">
+            <button type="button"><i data-t="baB">До</i><img src="img/s4-views-b.webp" width="560" height="397" decoding="async" alt="Просмотры Reels: до"></button>
+            <button type="button"><i data-t="baA">После</i><img src="img/s4-views-a.webp" width="560" height="397" decoding="async" alt="Просмотры Reels: после"></button>
           </div></figure>
-          <figure class="bas-s"><figcaption><b data-t="ba2h">Лайки</b><span data-t="ba2r">0 → 8 778</span></figcaption><div class="bas-p">
-            <button type="button"><i data-t="baB">До</i><img src="img/s3-likes-b.webp" width="560" height="857" loading="lazy" decoding="async" alt="Лайки: до"></button>
-            <button type="button"><i data-t="baA">После</i><img src="img/s3-likes-a.webp" width="560" height="857" loading="lazy" decoding="async" alt="Лайки: после"></button>
+          <figure class="bas-s"><figcaption><b data-t="ba2h">Лайки</b><span data-t="ba2r">0 → 8 778</span></figcaption><div class="bas-p one">
+            <button type="button"><i data-t="baB">До</i><img src="img/s4-likes-b.webp" width="560" height="397" decoding="async" alt="Лайки: до"></button>
+            <button type="button"><i data-t="baA">После</i><img src="img/s4-likes-a.webp" width="560" height="397" decoding="async" alt="Лайки: после"></button>
           </div></figure>
         </div>
         <div class="dots" id="bas-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -450,10 +449,8 @@
       const cards = [...row.children], mid = row.scrollLeft + row.clientWidth / 2; let best = 0, d = Infinity;
       cards.forEach((c, k) => { const dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = k; } });
       dots.forEach((i, k) => i.classList.toggle("on", k === best));
-      row.style.height = innerWidth < 900 ? cards[best].offsetHeight + 18 + "px" : "";
     };
-    row.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
-    addEventListener("resize", sync); addEventListener("load", sync); row.querySelectorAll("img").forEach((i) => i.addEventListener("load", sync)); sync();
+    let tk = 0; row.addEventListener("scroll", () => { if (!tk) tk = requestAnimationFrame(() => { tk = 0; sync(); }); }, { passive: true });
     const z = document.getElementById("zoom"), zi = z.querySelector("img");
     row.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const im = b.querySelector("img"); zi.src = im.src; zi.alt = im.alt; z.hidden = false; });
     z.addEventListener("click", () => { z.hidden = true; });
@@ -498,7 +495,7 @@ function startApp() {
       s2h: "Вставьте ссылку", s2p: "На профиль или публикацию. Можно прислать позже в чате.",
       s3h: "Отправьте в WhatsApp", s3p: "Сообщение с заказом соберётся само, в нём будет сумма и ссылка на оплату Kaspi Pay.",
       s4h: "Получите результат", s4p: "В среднем от 1 часа до 1 суток.",
-      baB: "До", baA: "После", ba1h: "Подписчики", ba2h: "Лайки", ba3h: "Просмотры Reels", ba1r: "0 → 15 тыс.", ba2r: "0 → 8 778", ba3r: "0 → 30–70 тыс.", baZ: "Нажмите на фото, чтобы увеличить",
+      baB: "До", baA: "После", ba1h: "Подписчики", ba2h: "Лайки", ba3h: "Просмотры Reels", ba1r: "0 → 15 тыс.", ba2r: "0 → 8 778", ba3r: "0 → 67 тыс.", baZ: "Нажмите на фото, чтобы увеличить",
       faqH: "Вопросы и ответы", bunH: "Готовые пакеты", bunP: "Несколько услуг одним заказом. Цена как по прайсу.",
       foot: "Цены в тенге. Оплата через Kaspi.",
       pcs: "шт", per1: "за 1 шт", per100: "за 100", per1000: "за 1000", change: "Изменить", link: "Ссылка",
@@ -552,7 +549,7 @@ function startApp() {
       s2h: "Сілтемені қойыңыз", s2p: "Профильге немесе жарияланымға. Кейін чатта жіберуге болады.",
       s3h: "WhatsApp-қа жіберіңіз", s3p: "Тапсырыс хабарламасы өзі жиналады: онда сома және Kaspi Pay төлем сілтемесі болады.",
       s4h: "Нәтижені алыңыз", s4p: "Орта есеппен 1 сағаттан 1 тәулікке дейін.",
-      baB: "Дейін", baA: "Кейін", ba1h: "Жазылушылар", ba2h: "Лайктар", ba3h: "Reels қаралымдары", ba1r: "0 → 15 мың", ba2r: "0 → 8 778", ba3r: "0 → 30–70 мың", baZ: "Үлкейту үшін фотоны басыңыз",
+      baB: "Дейін", baA: "Кейін", ba1h: "Жазылушылар", ba2h: "Лайктар", ba3h: "Reels қаралымдары", ba1r: "0 → 15 мың", ba2r: "0 → 8 778", ba3r: "0 → 67 мың", baZ: "Үлкейту үшін фотоны басыңыз",
       faqH: "Сұрақтар мен жауаптар", bunH: "Дайын пакеттер", bunP: "Бір тапсырыспен бірнеше қызмет. Бағасы прайс бойынша.",
       foot: "Бағалар теңгемен. Төлем Kaspi арқылы.",
       pcs: "дана", per1: "1 дана үшін", per100: "100 дана үшін", per1000: "1000 дана үшін", change: "Өзгерту", link: "Сілтеме",
